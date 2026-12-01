@@ -1,0 +1,33 @@
+<?php
+
+function hitungBonus($setoran, $batas) {
+    if ($setoran >= $batas) {
+        return 0.05 * $setoran;
+    } else {
+        return 0;
+    }
+}
+
+function rupiah($angka) {
+    return "Rp " . number_format($angka, 0, ",", ".");
+}
+
+$saldo         = 100000;
+$setoranBulan  = 150000;
+$batasBonus    = 100000;
+$jumlahBulan   = 6;
+
+echo "=== SIMULASI TABUNGAN ANAK ===\n";
+echo "Saldo awal : " . rupiah($saldo) . "\n";
+echo "Setoran/bln: " . rupiah($setoranBulan) . "\n\n";
+
+for ($bulan = 1; $bulan <= $jumlahBulan; $bulan++) {
+    $bonus = hitungBonus($setoranBulan, $batasBonus);
+    $saldo += $setoranBulan + $bonus;
+
+    echo "Bulan $bulan | Setoran: " . rupiah($setoranBulan)
+       . " | Bonus: " . rupiah($bonus)
+       . " | Saldo: " . rupiah($saldo) . "\n";
+}
+
+echo "\nSaldo akhir setelah $jumlahBulan bulan: " . rupiah($saldo) . "\n";
