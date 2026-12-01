@@ -1,0 +1,62 @@
+<?php
+
+function gajiHarian($golongan) {
+    if ($golongan == "A") {
+        return 150000;
+    } elseif ($golongan == "B") {
+        return 200000;
+    } elseif ($golongan == "C") {
+        return 250000;
+    } else {
+        return 0;
+    }
+}
+
+function uangLembur($golongan, $jamLembur) {
+    if ($golongan == "A") {
+        $tarifPerJam = 15000;
+    } elseif ($golongan == "B") {
+        $tarifPerJam = 20000;
+    } elseif ($golongan == "C") {
+        $tarifPerJam = 25000;
+    } else {
+        $tarifPerJam = 0;
+    }
+    return $tarifPerJam * $jamLembur;
+}
+
+function rupiah($angka) {
+    return "Rp " . number_format($angka, 0, ",", ".");
+}
+
+$golongan  = "B";
+$hariKerja = 6;
+$jamLembur = [2, 0, 3, 1, 0, 4];
+
+if (gajiHarian($golongan) == 0) {
+    echo "Golongan tidak valid.\n";
+} else {
+    $totalGaji   = 0;
+    $totalLembur = 0;
+
+    echo "=== RINCIAN GAJI KARYAWAN (Golongan $golongan) ===\n";
+    for ($hari = 1; $hari <= $hariKerja; $hari++) {
+        $jam    = $jamLembur[$hari - 1];
+        $gaji   = gajiHarian($golongan);
+        $lembur = 0;
+
+        if ($jam > 0) {
+            $lembur = uangLembur($golongan, $jam);
+        }
+
+        $totalGaji   += $gaji;
+        $totalLembur += $lembur;
+
+        echo "Hari $hari | Gaji: " . rupiah($gaji)
+           . " | Lembur $jam jam: " . rupiah($lembur) . "\n";
+    }
+
+    echo "\nTotal gaji pokok : " . rupiah($totalGaji) . "\n";
+    echo "Total bonus lembur: " . rupiah($totalLembur) . "\n";
+    echo "TOTAL DITERIMA   : " . rupiah($totalGaji + $totalLembur) . "\n";
+}
