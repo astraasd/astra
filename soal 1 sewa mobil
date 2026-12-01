@@ -1,0 +1,46 @@
+<?php
+
+function tarifHarian($jenis) {
+    if ($jenis == "Sedan") {
+        return 300000;
+    } elseif ($jenis == "SUV") {
+        return 500000;
+    } else {
+        return 0;
+    }
+}
+
+function rupiah($angka) {
+    return "Rp " . number_format($angka, 0, ",", ".");
+}
+
+$jenis = "SUV";
+$lama  = 5;
+
+$tarif = tarifHarian($jenis);
+
+if ($tarif == 0) {
+    echo "Jenis kendaraan tidak tersedia.\n";
+} else {
+    echo "=== RINCIAN SEWA MOBIL ===\n";
+    echo "Jenis kendaraan : $jenis\n";
+    echo "Lama sewa       : $lama hari\n";
+    echo "Tarif per hari  : " . rupiah($tarif) . "\n\n";
+
+    $subtotal = 0;
+    for ($hari = 1; $hari <= $lama; $hari++) {
+        $subtotal += $tarif;
+        echo "Hari ke-$hari : " . rupiah($tarif) . " (akumulasi: " . rupiah($subtotal) . ")\n";
+    }
+
+    if ($lama > 3) {
+        $diskon = 0.10 * $subtotal;
+    } else {
+        $diskon = 0;
+    }
+    $total = $subtotal - $diskon;
+
+    echo "\nSubtotal        : " . rupiah($subtotal) . "\n";
+    echo "Diskon          : " . rupiah($diskon) . "\n";
+    echo "TOTAL BAYAR     : " . rupiah($total) . "\n";
+}
